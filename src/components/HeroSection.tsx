@@ -1,3 +1,5 @@
+import { Play } from 'lucide-react';
+import type { MouseEvent } from 'react';
 import { HERO_CONTENT, getWhatsAppUrl, type ScreenshotItem } from '../data/siteContent';
 import { HeroDeviceShowcase } from './HeroDeviceShowcase';
 import { Reveal } from './Reveal';
@@ -8,6 +10,20 @@ interface HeroSectionProps {
 
 export function HeroSection({ onOpenLightbox }: HeroSectionProps) {
   const generalWaUrl = getWhatsAppUrl('general');
+
+  const handleScrollToDemo = (event: MouseEvent<HTMLAnchorElement>) => {
+    const demoSection = document.getElementById('demo');
+    if (!demoSection) return;
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    demoSection.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    if (window.location.hash !== '#demo') {
+      window.history.pushState(null, '', '#demo');
+    }
+  };
 
   return (
     <header className="hero dark">
@@ -20,14 +36,24 @@ export function HeroSection({ onOpenLightbox }: HeroSectionProps) {
             </span>
             <span className="logo-sub">{HERO_CONTENT.brandSubline}</span>
           </a>
-          <a
-            className="btn btn-ghost"
-            href={generalWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {HERO_CONTENT.topBarCta}
-          </a>
+          <nav className="bar-actions" aria-label="Navigasi utama">
+            <a
+              className="btn btn-gold bar-demo-btn"
+              href="#demo"
+              onClick={handleScrollToDemo}
+            >
+              <Play size={13} fill="currentColor" aria-hidden="true" />
+              {HERO_CONTENT.topBarDemoCta}
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={generalWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {HERO_CONTENT.topBarCta}
+            </a>
+          </nav>
         </div>
 
         <div className="hero-editorial">

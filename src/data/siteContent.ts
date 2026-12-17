@@ -119,6 +119,7 @@ export const HERO_CONTENT = {
   wordmark: 'BizFlow',
   wordmarkDot: '.',
   brandSubline: 'by Pretty Sheets',
+  topBarDemoCta: 'Tonton Demo',
   topBarCta: 'Tanya di WhatsApp',
   eyebrow: 'BIZFLOW',
   headlineStart: 'Jualan masuk, tapi',
