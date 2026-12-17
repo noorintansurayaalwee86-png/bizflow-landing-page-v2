@@ -1,0 +1,6 @@
+{
+  "name": "Pretty Sheets Business Tracker",
+  "description": "Urus jualan, stok, pesanan dan untung bisnes kecil dalam satu sistem yang kemas — tersedia dalam versi Basic dan Ultimate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
